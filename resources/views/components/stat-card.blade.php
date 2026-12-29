@@ -2,16 +2,16 @@
 
 @php
     $valueClass = [
-        'default' => 'text-gray-900',
-        'warning' => 'text-amber-600',
-        'danger' => 'text-red-600',
-    ][$tone] ?? 'text-gray-900';
+        'default' => 'text-slate-900 dark:text-slate-50',
+        'warning' => 'text-amber-600 dark:text-amber-400',
+        'danger' => 'text-rose-600 dark:text-rose-400',
+    ][$tone] ?? 'text-slate-900 dark:text-slate-50';
 @endphp
 
-<div class="bg-white shadow-sm sm:rounded-lg p-5">
-    <div class="text-sm font-medium text-gray-500">{{ $label }}</div>
-    <div class="mt-1 text-2xl font-semibold {{ $valueClass }}">{{ $value }}</div>
+<div class="card p-5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">{{ $label }}</p>
+    <p class="mt-2 text-[32px] font-bold leading-[1.1] tabular-nums tracking-tight {{ $valueClass }}">{{ $value }}</p>
     @if ($hint)
-        <div class="mt-1 text-xs text-gray-400">{{ $hint }}</div>
+        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">{{ $hint }}</p>
     @endif
 </div>

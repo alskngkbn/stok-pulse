@@ -4,14 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventory Stock Movement Report - {{ $periodLabel }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #0f172a; }
-        .table-bordered th, .table-bordered td { border: 1px solid #cbd5e1 !important; padding: 0.55rem 0.75rem; font-size: 0.85rem; vertical-align: top; }
-        .table-bordered thead th { background: #f1f5f9; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
-        .metric { border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 0.75rem; }
-        .metric .label { font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: #64748b; }
-        .metric .value { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        body { font-family: 'Fira Sans', 'Segoe UI', Arial, sans-serif; color: #2b2723; }
+        .table-bordered th, .table-bordered td { border: 1px solid #e5dace !important; padding: 0.55rem 0.75rem; font-size: 0.85rem; vertical-align: top; }
+        .table-bordered thead th { background: #f1eadf; color: #66594d; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+        .table-light { background: #f1eadf !important; color: #66594d !important; }
+        .text-muted { color: #66594d !important; }
+        .text-success { color: #476547 !important; }
+        .text-danger { color: #7a4e42 !important; }
+        .text-bg-success { background: #e6efe6 !important; color: #39513b !important; }
+        .text-bg-danger { background: #f2e0da !important; color: #623d34 !important; }
+        .metric { border: 1px solid #e5dace; border-radius: 0.5rem; padding: 0.75rem; }
+        .metric .label { font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: #66594d; }
+        .metric .value { font-family: 'Fira Code', ui-monospace, monospace; font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
         @media print {
             .no-print { display: none !important; }
             body { padding: 0 !important; margin: 0; }

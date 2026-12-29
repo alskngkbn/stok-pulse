@@ -1,14 +1,14 @@
 @props(['href' => null, 'variant' => 'primary', 'type' => 'button'])
 
 @php
-    $base = 'inline-flex items-center px-4 py-2 border rounded-md font-semibold text-xs uppercase tracking-widest transition ease-in-out duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50';
+    $base = 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium shadow-sm outline-none transition focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
 
     $styles = [
-        'primary' => 'bg-gray-800 border-transparent text-white hover:bg-gray-700',
-        'secondary' => 'bg-white border-gray-300 text-gray-700 shadow-sm hover:bg-gray-50',
-        'danger' => 'bg-red-600 border-transparent text-white hover:bg-red-500',
-        'success' => 'bg-green-600 border-transparent text-white hover:bg-green-500',
-        'warning' => 'bg-amber-500 border-transparent text-white hover:bg-amber-400',
+        'primary' => 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 focus-visible:ring-brand-500 dark:focus-visible:ring-offset-slate-900',
+        'secondary' => 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-900',
+        'danger' => 'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus-visible:ring-rose-500 dark:focus-visible:ring-offset-slate-900',
+        'success' => 'bg-emerald-700 text-white hover:bg-emerald-800 active:bg-emerald-900 focus-visible:ring-emerald-500 dark:focus-visible:ring-offset-slate-900',
+        'warning' => 'bg-amber-400 text-slate-900 hover:bg-amber-300 focus-visible:ring-amber-400 dark:focus-visible:ring-offset-slate-900',
     ];
 
     $classes = $base.' '.($styles[$variant] ?? $styles['primary']);

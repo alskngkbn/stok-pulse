@@ -18,8 +18,9 @@
     @endphp
 
     <div class="mb-6">
-        <h1 class="text-2xl font-semibold tracking-tight">Stock history</h1>
-        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Every inbound and outbound movement, with who recorded it and why.</p>
+        <p class="eyebrow">Transactions · Stock history</p>
+        <h1 class="page-title mt-1">Stock history</h1>
+        <p class="page-desc">Every inbound and outbound movement, with who recorded it and why.</p>
     </div>
 
     <form method="GET" action="{{ route('stock.history') }}" class="mb-4 space-y-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">

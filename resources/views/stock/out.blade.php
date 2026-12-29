@@ -6,17 +6,18 @@
     <div class="mx-auto max-w-3xl">
         <div class="mb-5">
             <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
-                <x-icon name="undo" class="h-4 w-4" />
+                <x-icon name="bx-undo" class="h-4 w-4" />
                 Back to dashboard
             </a>
             <div class="mt-2 flex items-start gap-3">
                 <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
-                    <x-icon name="arrow-from-bottom" class="h-5 w-5" />
+                    <x-icon name="bx-arrow-up" class="h-5 w-5" />
                 </span>
                 <div>
-                    <h1 class="text-2xl font-semibold tracking-tight">Record stock out</h1>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Log items leaving the warehouse. You cannot issue more than is on hand.</p>
-                </div>
+                                    <p class="eyebrow">Transactions · Stock out</p>
+                                    <h1 class="page-title mt-1">Record stock out</h1>
+                                    <p class="page-desc">Log items leaving the warehouse. You cannot issue more than is on hand.</p>
+                                </div>
             </div>
         </div>
 

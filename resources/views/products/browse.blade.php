@@ -5,12 +5,13 @@
 @section('content')
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h1 class="text-2xl font-semibold tracking-tight">Product catalog</h1>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Check availability and record movements for any item.</p>
+            <p class="eyebrow">Catalog · Product catalog</p>
+            <h1 class="page-title mt-1">Product catalog</h1>
+            <p class="page-desc">Check availability and record movements for any item.</p>
         </div>
         <div class="flex flex-wrap gap-2">
             <a href="{{ route('stock.in') }}" class="btn-success">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg>
+                <x-icon name="bx-arrow-down" class="h-4 w-4" />
                 Stock In
             </a>
             <a href="{{ route('stock.out') }}" class="btn btn-danger">
@@ -66,11 +67,11 @@
 
                     <div class="mt-3 grid grid-cols-2 gap-2">
                         <a href="{{ route('stock.in', ['barang_id' => $b->id]) }}" class="btn-secondary btn-sm">
-                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                            <x-icon name="bx-plus" class="h-3.5 w-3.5" />
                             In
                         </a>
                         <a href="{{ route('stock.out', ['barang_id' => $b->id]) }}" class="btn-secondary btn-sm">
-                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+                            <x-icon name="bx-arrow-up" class="h-3.5 w-3.5" />
                             Out
                         </a>
                     </div>

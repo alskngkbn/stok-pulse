@@ -5,11 +5,11 @@
 @section('content')
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h1 class="text-2xl font-semibold tracking-tight">Categories</h1>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Group products so stock can be filtered and reported by type.</p>
+            <h1 class="page-title mt-1">Categories</h1>
+            <p class="page-desc">Group products so stock can be filtered and reported by type.</p>
         </div>
         <a href="{{ route('admin.kategori.create') }}" class="btn-primary">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            <x-icon name="bx-plus" class="h-4 w-4" />
             Add Category
         </a>
     </div>
@@ -43,14 +43,14 @@
                             <td class="pr-5">
                                 <div class="flex items-center justify-end gap-1">
                                     <a href="{{ route('admin.kategori.edit', $item->id) }}" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-brand-50 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-brand-500/10 dark:hover:text-brand-400" title="Edit category">
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                                        <x-icon name="bx-edit" class="h-4 w-4" />
                                     </a>
                                     <form action="{{ route('admin.kategori.destroy', $item->id) }}" method="POST" class="inline"
                                           onsubmit="return confirm('Delete this category? It cannot be deleted while products still use it.');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-500/10 dark:hover:text-red-400" title="Delete category">
-                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6v14H5V6" /><path d="M10 11v6M14 11v6" /></svg>
+                                            <x-icon name="bx-trash" class="h-4 w-4" />
                                         </button>
                                     </form>
                                 </div>

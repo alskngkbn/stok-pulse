@@ -6,11 +6,12 @@
     <div class="mx-auto max-w-2xl">
         <div class="mb-5">
             <a href="{{ route('admin.users.index') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                <x-icon name="bx-chevron-left" class="h-4 w-4" />
                 Back to users
             </a>
-            <h1 class="mt-2 text-2xl font-semibold tracking-tight">{{ $isEdit ? 'Edit staff account' : 'Create staff account' }}</h1>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">New accounts are created as warehouse staff by default.</p>
+            <p class="eyebrow">Master Data · Users</p>
+            <h1 class="page-title mt-1">{{ $isEdit ? 'Edit staff account' : 'Create staff account' }}</h1>
+            <p class="page-desc">New accounts are created as warehouse staff by default.</p>
         </div>
 
         <form method="POST" action="{{ $isEdit ? route('admin.users.update', $user->id) : route('admin.users.store') }}" class="space-y-6">

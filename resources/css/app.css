@@ -7,43 +7,124 @@
 
 @theme {
     --font-sans:
-        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif,
         "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
         "Noto Color Emoji";
 
-    --color-brand-50: oklch(96.8% 0.018 275);
-    --color-brand-100: oklch(94% 0.03 275);
-    --color-brand-200: oklch(88.5% 0.045 275);
-    --color-brand-300: oklch(81% 0.07 275);
-    --color-brand-400: oklch(72% 0.11 275);
-    --color-brand-500: oklch(63% 0.17 275);
-    --color-brand-600: oklch(56% 0.19 275);
-    --color-brand-700: oklch(49% 0.17 275);
-    --color-brand-800: oklch(42% 0.14 275);
-    --color-brand-900: oklch(36% 0.11 275);
-    --color-brand-950: oklch(28% 0.08 275);
+    --font-mono:
+        "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", monospace;
+
+    /* Cards 12px, buttons/inputs 8px */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+
+    /* Brand: one indigo accent only. 500 = default, 600 = hover. */
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-200: #c7d2fe;
+    --color-brand-300: #a5b4fc;
+    --color-brand-400: #818cf8;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --color-brand-800: #3730a3;
+    --color-brand-900: #312e81;
+    --color-brand-950: #1e1b4b;
+
+    /* Neutrals: warm paper / brown removed. Light canvas and dark canvas are
+       both slate, matching the operational dashboard spec. */
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #9ca3af;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1f2937;
+    --color-slate-900: #111827;
+    --color-slate-950: #0b0f17;
+
+    /* Semantic: soft tint bg + thin border + light text (dark) / deep text (light) */
+    --color-emerald-50: #ecfdf5;
+    --color-emerald-100: #d1fae5;
+    --color-emerald-200: #a7f3d0;
+    --color-emerald-300: #6ee7b7;
+    --color-emerald-400: #34d399;
+    --color-emerald-500: #10b981;
+    --color-emerald-600: #059669;
+    --color-emerald-700: #047857;
+    --color-emerald-800: #065f46;
+    --color-emerald-900: #064e3b;
+
+    --color-amber-50: #fffbeb;
+    --color-amber-100: #fef3c7;
+    --color-amber-200: #fde68a;
+    --color-amber-300: #fcd34d;
+    --color-amber-400: #fbbf24;
+    --color-amber-500: #f59e0b;
+    --color-amber-600: #d97706;
+    --color-amber-700: #b45309;
+    --color-amber-800: #92400e;
+    --color-amber-900: #78350f;
+
+    --color-rose-50: #fff1f2;
+    --color-rose-100: #ffe4e6;
+    --color-rose-200: #fecdd3;
+    --color-rose-300: #fda4af;
+    --color-rose-400: #fb7185;
+    --color-rose-500: #f43f5e;
+    --color-rose-600: #e11d48;
+    --color-rose-700: #be123c;
+    --color-rose-800: #9f1239;
+    --color-rose-900: #881337;
+
+    /* Destructive stays in the same rose family so delete/stop actions never
+       drift into a second hue. */
+    --color-red-50: #fff1f2;
+    --color-red-100: #ffe4e6;
+    --color-red-200: #fecdd3;
+    --color-red-300: #fda4af;
+    --color-red-400: #fb7185;
+    --color-red-500: #f43f5e;
+    --color-red-600: #e11d48;
+    --color-red-700: #be123c;
+    --color-red-800: #9f1239;
+    --color-red-900: #881337;
 }
 
 @layer base {
     html {
+        font-family: var(--font-sans);
         -webkit-text-size-adjust: 100%;
+        text-rendering: optimizeLegibility;
     }
 
     body {
-        font-feature-settings: "cv11", "ss01";
+        @apply bg-slate-50 text-slate-900 antialiased;
+        font-feature-settings:
+            "kern" 1,
+            "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
 
     ::selection {
-        background-color: rgb(99 102 241 / 0.2);
+        background-color: #4f46e5;
+        color: #ffffff;
     }
 
     * {
         scrollbar-width: thin;
-        scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+        scrollbar-color: #cbd5e1 transparent;
     }
 
     .dark * {
-        scrollbar-color: rgb(100 116 139 / 0.6) transparent;
+        scrollbar-color: #334155 transparent;
     }
 
     ::-webkit-scrollbar {
@@ -56,19 +137,23 @@
     }
 
     ::-webkit-scrollbar-thumb {
-        background: rgb(148 163 184 / 0.5);
+        background: #cbd5e1;
         border: 2px solid transparent;
         background-clip: content-box;
         border-radius: 9999px;
     }
 
     .dark ::-webkit-scrollbar-thumb {
-        background: rgb(100 116 139 / 0.6);
+        background: #334155;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background: rgb(100 116 139 / 0.7);
+        background: #94a3b8;
         background-clip: content-box;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+        background: #475569;
     }
 }
 
@@ -79,10 +164,25 @@
     }
 
     .input {
-        @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition;
-        @apply placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100;
-        @apply focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20;
-        @apply disabled:cursor-not-allowed disabled:bg-slate-50 dark:disabled:bg-slate-800;
+        @apply h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition;
+        @apply placeholder:text-slate-500 hover:border-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
+        @apply dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500;
+        @apply disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-slate-800;
+    }
+
+    .input::placeholder {
+        color: #64748b;
+        opacity: 1;
+    }
+
+    .dark .input::placeholder {
+        color: #94a3b8;
+    }
+
+    .textarea {
+        @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition;
+        @apply placeholder:text-slate-500 hover:border-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
+        @apply dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500;
     }
 
     .input-error {
@@ -93,22 +193,16 @@
         @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300;
     }
 
-    .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        border-radius: 0.5rem;
-        padding: 0.5rem 0.875rem;
-        font-size: 0.875rem;
-        font-weight: 600;
-        box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
-        outline: none;
-        transition:
-            color 0.15s,
-            background-color 0.15s,
-            border-color 0.15s,
-            box-shadow 0.15s;
+    /* Base lives on every modifier so `btn-success` alone is a real button:
+       no browser-default padding and no stacked icon/text. */
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline-success,
+    .btn-danger,
+    .btn-success,
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium shadow-sm outline-none transition;
     }
 
     .btn:disabled {
@@ -117,69 +211,105 @@
     }
 
     .btn:focus-visible {
-        box-shadow:
-            0 0 0 2px rgb(255 255 255) inset,
-            0 0 0 2px currentColor;
+        outline: 2px solid #4f46e5;
+        outline-offset: 2px;
     }
 
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm outline-none transition;
-        @apply bg-brand-600 text-white hover:bg-brand-500 active:bg-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
-        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-950;
+        @apply bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800;
+        @apply focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-900;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm outline-none transition;
-        @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2;
-        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-950;
+        @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2;
+        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus-visible:ring-offset-slate-900;
+    }
+
+    .btn-outline-success {
+        @apply border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100;
+        @apply focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2;
+        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20 dark:focus-visible:ring-offset-slate-900;
     }
 
     .btn-danger {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm outline-none transition;
-        @apply bg-red-600 text-white hover:bg-red-500 active:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2;
-        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-950;
+        @apply bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800;
+        @apply focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2;
+        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-900;
     }
 
     .btn-success {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm outline-none transition;
-        @apply bg-emerald-600 text-white hover:bg-emerald-500 active:bg-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2;
-        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-950;
+        @apply bg-emerald-700 text-white hover:bg-emerald-800 active:bg-emerald-900 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2;
+        @apply disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-900;
     }
 
     .btn-ghost {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold shadow-sm outline-none transition;
         @apply border border-transparent bg-transparent text-slate-600 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-slate-400;
         @apply dark:text-slate-300 dark:hover:bg-slate-800;
     }
 
     .btn-sm {
-        @apply inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold shadow-sm outline-none transition;
-        @apply disabled:cursor-not-allowed disabled:opacity-60;
+        @apply gap-1.5 rounded-md px-2.5 py-1.5 text-xs;
     }
 
-    .badge {
-        @apply whitespace-nowrap inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset;
+    .badge,
+    .badge-success,
+    .badge-warning,
+    .badge-danger {
+        @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium;
+    }
+
+    .badge-success {
+        @apply bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/30;
+    }
+
+    .badge-warning {
+        @apply bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/30;
+    }
+
+    .badge-danger {
+        @apply bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-400/30;
     }
 
     .table-base {
-        @apply w-full border-collapse text-sm;
+        @apply w-full border-collapse text-left text-sm;
     }
 
     .table-base thead th {
-        @apply bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
-        @apply dark:bg-slate-950/50 dark:text-slate-400;
+        @apply bg-slate-100 px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.08em] text-slate-600;
+        @apply dark:bg-slate-950/60 dark:text-slate-400;
     }
 
     .table-base tbody td {
         @apply border-t border-slate-200 px-4 py-3 align-middle text-slate-700 dark:border-slate-800 dark:text-slate-300;
     }
 
-    .table-base tbody tr:hover td {
-        @apply bg-slate-50/70 dark:bg-slate-800/40;
+    .table-base tbody tr {
+        @apply transition hover:bg-slate-50 dark:hover:bg-slate-800/50;
     }
 
     .link {
-        @apply font-medium text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300;
+        @apply font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300;
+    }
+
+    .eyebrow {
+        @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400;
+    }
+
+    .page-title {
+        @apply text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50;
+    }
+
+    .page-desc {
+        @apply text-sm leading-6 text-slate-500 dark:text-slate-400;
+    }
+
+    .card-title {
+        @apply text-base font-semibold text-slate-900 dark:text-slate-50;
+    }
+
+    .card-desc {
+        @apply mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400;
     }
 }
 
@@ -198,4 +328,58 @@
             transform: none;
         }
     }
+}
+
+/* Theme overrides: Tailwind v4 emits `dark:` variants as :where(.dark, .dark *)
+   (zero specificity). Where a base component rule matches at equal specificity
+   and later in the cascade, light values win. These explicit rules keep the
+   dark palette correct for shared components. */
+.dark .btn-outline-success {
+    border-color: rgb(16 185 129 / 0.4);
+    background-color: rgb(16 185 129 / 0.1);
+    color: var(--color-emerald-300);
+}
+
+.dark .btn-outline-success:hover {
+    background-color: rgb(16 185 129 / 0.2);
+}
+
+.dark .btn-secondary {
+    border-color: var(--color-slate-700);
+    background-color: var(--color-slate-900);
+    color: var(--color-slate-200);
+}
+
+.dark .btn-secondary:hover {
+    background-color: var(--color-slate-800);
+}
+
+.dark .btn-ghost {
+    color: var(--color-slate-300);
+}
+
+.dark .btn-ghost:hover {
+    background-color: var(--color-slate-800);
+}
+
+.dark .table-base thead th {
+    background-color: rgb(11 15 23 / 0.6);
+    color: var(--color-slate-400);
+}
+
+.dark .table-base tbody td {
+    border-color: var(--color-slate-800);
+}
+
+.stock-in-btn {
+    border-color: var(--color-emerald-300);
+    background-color: var(--color-emerald-50);
+    color: var(--color-emerald-700);
+}
+
+.dark .stock-in-btn {
+    border-color: rgb(16 185 129 / 0.4);
+    background-color: rgb(16 185 129 / 0.1);
+    color: var(--color-emerald-300);
+    --tw-ring-offset-color: #0b0f17;
 }

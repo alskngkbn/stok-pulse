@@ -5,11 +5,12 @@
 @section('content')
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h1 class="text-2xl font-semibold tracking-tight">Users</h1>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Manage warehouse accounts. The system allows a single admin account.</p>
+            <p class="eyebrow">Master Data · Users</p>
+            <h1 class="page-title mt-1">Users</h1>
+            <p class="page-desc">Manage warehouse accounts. The system allows a single admin account.</p>
         </div>
         <a href="{{ route('admin.users.create') }}" class="btn-primary">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+            <x-icon name="bx-plus" class="h-4 w-4" />
             Add Staff Account
         </a>
     </div>

@@ -1,3 +1,3 @@
 @props(['name', 'rows' => 3])
 
-<textarea name="{{ $name }}" rows="{{ $rows }}" {{ $attributes->merge(['id' => $name, 'class' => 'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full']) }}>{{ $slot }}</textarea>
+<textarea name="{{ $name }}" rows="{{ $rows }}" {{ $attributes->merge(['id' => $name, 'class' => 'textarea mt-1 block w-full']) }}>{{ $slot }}</textarea>

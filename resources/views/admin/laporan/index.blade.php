@@ -5,13 +5,14 @@
 @section('content')
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h1 class="text-2xl font-semibold tracking-tight">Inventory reports</h1>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p class="eyebrow">Analytics · Inventory reports</p>
+            <h1 class="page-title mt-1">Inventory reports</h1>
+            <p class="page-desc">
                 Stock in, stock out, and net movement for {{ $periodLabel }}.
             </p>
         </div>
         <a href="{{ route('admin.laporan.print', $filters) }}" target="_blank" rel="noopener" class="btn-secondary">
-            <x-icon name="printer" class="h-4 w-4" />
+            <x-icon name="bx-printer" class="h-4 w-4" />
             Print Report
         </a>
     </div>
@@ -93,7 +94,7 @@
 
             <div class="flex gap-3 items-end">
                 <button type="submit" class="btn-primary flex-1">
-                    <x-icon name="filter" class="h-4 w-4" />
+                    <x-icon name="bx-filter" class="h-4 w-4" />
                     Apply Filter
                 </button>
                 <a href="{{ route('admin.laporan.index') }}" class="btn-secondary">Reset</a>
@@ -105,7 +106,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
-                    <x-icon name="arrow-from-bottom" class="h-5 w-5" />
+                    <x-icon name="bx-arrow-down" class="h-5 w-5" />
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total Stock In</p>
@@ -117,7 +118,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
-                    <x-icon name="arrow-to-bottom" class="h-5 w-5" />
+                    <x-icon name="bx-arrow-up" class="h-5 w-5" />
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total Stock Out</p>
@@ -129,7 +130,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg {{ $netChange >= 0 ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400' : 'bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400' }}">
-                    <x-icon name="arrows-from-bottom" class="h-5 w-5" />
+                    <x-icon name="bx-calculator" class="h-5 w-5" />
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Net Stock Change</p>
@@ -143,7 +144,7 @@
         <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center gap-3">
                 <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
-                    <x-icon name="history" class="h-5 w-5" />
+                    <x-icon name="bx-history" class="h-5 w-5" />
                 </div>
                 <div class="min-w-0">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total Transactions</p>
@@ -188,8 +189,8 @@
             </span>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="table-base min-w-full">
+        <div class="overflow-hidden">
+            <table class="table-base w-full">
                 <thead>
                     <tr>
                         <th>Date &amp; Time</th>
@@ -265,13 +266,16 @@
                 return document.documentElement.classList.contains('dark');
             }
 
+            Chart.defaults.font.family = '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif';
+            Chart.defaults.font.size = 11;
+
             function colors() {
                 return {
-                    text: isDark() ? '#e2e8f0' : '#475569',
-                    grid: isDark() ? 'rgba(148, 163, 184, 0.15)' : 'rgba(100, 116, 139, 0.15)',
-                    tooltipBackground: isDark() ? '#0f172a' : '#ffffff',
-                    tooltipText: isDark() ? '#e2e8f0' : '#0f172a',
-                    tooltipBorder: isDark() ? '#1e293b' : '#e2e8f0'
+                    text: isDark() ? '#F3F4F6' : '#334155',
+                    grid: isDark() ? 'rgba(243, 244, 246, 0.10)' : 'rgba(15, 23, 42, 0.10)',
+                    tooltipBackground: isDark() ? '#111827' : '#FFFFFF',
+                    tooltipText: isDark() ? '#F3F4F6' : '#111827',
+                    tooltipBorder: isDark() ? '#1F2937' : '#E2E8F0'
                 };
             }
 
@@ -296,8 +300,8 @@
                             {
                                 label: 'Stock In',
                                 data: stockIn,
-                                backgroundColor: 'rgba(16, 185, 129, 0.85)',
-                                borderColor: '#10B981',
+                                backgroundColor: 'rgba(99, 102, 241, 0.85)',
+                                borderColor: '#6366F1',
                                 borderWidth: 1,
                                 borderRadius: 6,
                                 borderSkipped: false,

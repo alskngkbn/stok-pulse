@@ -6,11 +6,11 @@
     <div class="mx-auto max-w-2xl">
         <div class="mb-5">
             <a href="{{ route('admin.kategori.index') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                <x-icon name="bx-undo" class="h-4 w-4" />
                 Back to categories
             </a>
-            <h1 class="mt-2 text-2xl font-semibold tracking-tight">{{ $isEdit ? 'Edit category' : 'Create category' }}</h1>
-            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Names must be unique within the catalogue.</p>
+            <h1 class="page-title mt-1">{{ $isEdit ? 'Edit category' : 'Create category' }}</h1>
+            <p class="page-desc">Names must be unique within the catalogue.</p>
         </div>
 
         <form method="POST" action="{{ $isEdit ? route('admin.kategori.update', $kategori->id) : route('admin.kategori.store') }}" class="space-y-6">
@@ -35,7 +35,7 @@
             <div class="flex items-center justify-end gap-2">
                 <a href="{{ route('admin.kategori.index') }}" class="btn-secondary">Cancel</a>
                 <button type="submit" class="btn-primary">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                    <x-icon name="bx-save" class="h-4 w-4 shrink-0" />
                     {{ $isEdit ? 'Save changes' : 'Create category' }}
                 </button>
             </div>

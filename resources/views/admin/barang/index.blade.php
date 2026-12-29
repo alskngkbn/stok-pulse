@@ -3,107 +3,115 @@
 @section('title', 'Products')
 
 @section('content')
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-            <h1 class="text-lg font-semibold tracking-tight">Products</h1>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Manage your catalogue and keep stock levels accurate.</p>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="min-w-0">
+            <h1 class="page-title">Products</h1>
+            <p class="page-desc">Manage your catalogue and keep stock levels accurate.</p>
         </div>
         <a href="{{ route('admin.barang.create') }}" class="btn-primary">
-            <x-icon name="plus" class="h-4 w-4" />
+            <x-icon name="bx-plus" class="h-4 w-4 shrink-0" />
             Add Product
         </a>
     </div>
 
-    <form method="GET" action="{{ route('admin.barang.index') }}" class="mb-4 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-end dark:border-slate-800 dark:bg-slate-900">
-        <div class="flex-1">
-            <label for="search" class="label">Search</label>
-            <input type="text" name="search" id="search" value="{{ $search }}" placeholder="Search by name or SKU" class="input">
-        </div>
-        <div class="sm:w-64">
-            <label for="kategori_id" class="label">Category</label>
-            <select name="kategori_id" id="kategori_id" class="input">
-                <option value="">All categories</option>
-                @foreach($kategoriList as $k)
-                    <option value="{{ $k->id }}" {{ $kategoriId == $k->id ? 'selected' : '' }}>{{ $k->nama_kategori }}</option>
-                @endforeach
-            </select>
-        </div>
-        <div class="flex gap-2">
-            <button type="submit" class="btn-primary">
-                <x-icon name="filter" class="h-4 w-4" />
-                Filter
-            </button>
-            @if($search || $kategoriId)
-                <a href="{{ route('admin.barang.index') }}" class="btn-secondary">Reset</a>
-            @endif
-        </div>
-    </form>
+    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <x-kpi-card label="Total Products" :value="number_format($stats['total_barang'])" hint="Active SKUs in the catalogue" icon="bx-boxes" tone="brand" />
+        <x-kpi-card label="Low Stock" :value="number_format($stats['low_stock'])" hint="1-5 units left" icon="bx-exclamation-triangle" tone="warning" />
+        <x-kpi-card label="Out of Stock" :value="number_format($stats['out_of_stock'])" hint="Zero units available" icon="bx-x" tone="danger" />
+        <x-kpi-card label="Categories" :value="number_format($stats['total_kategori'])" hint="Product groupings" icon="bx-shapes-1" tone="neutral" />
+    </div>
 
-    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <div class="card mt-4 overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="table-base">
+            <table class="table-base min-w-[1000px]">
                 <thead>
                     <tr>
-                        <th>SKU</th>
-                        <th>Name</th>
-                        <th>Category</th>
-                        <th>Stock</th>
-                        <th>Actions</th>
+                        <x-sortable-th column="kode_barang" label="SKU" :sort="$sort" :dir="$dir" />
+                        <x-sortable-th column="nama_barang" label="Name" :sort="$sort" :dir="$dir" />
+                        <x-sortable-th column="kategori" label="Category" :sort="$sort" :dir="$dir" />
+                        <x-sortable-th column="stok_aktual" label="Stock" :sort="$sort" :dir="$dir" />
+                        <x-sortable-th column="status" label="Status" :sort="$sort" :dir="$dir" />
+                        <th scope="col" class="text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($barangList as $b)
                         <tr>
-                            <td class="pr-5">
-                                <span class="badge bg-slate-100 font-mono text-slate-700 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">{{ $b->kode_barang }}</span>
+                            <td>
+                                <span class="font-mono text-slate-700 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">{{ $b->kode_barang }}</span>
                             </td>
-                            <td class="pr-5">
-                                <p class="font-medium text-slate-800 dark:text-slate-100">{{ $b->nama_barang }}</p>
+                            <td class="font-medium text-slate-900 dark:text-slate-100">
+                                {{ $b->nama_barang }}
                             </td>
-                            <td class="pr-5">
-                                <span class="badge bg-slate-100 text-slate-600 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">{{ $b->kategori->nama_kategori ?? '-' }}</span>
+                            <td>
+                                <span class="text-slate-600 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">{{ $b->kategori->nama_kategori ?? '-' }}</span>
                             </td>
-                            <td class="pr-5">
-                                @if($b->stok_aktual == 0)
-                                    <span class="badge bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-500/30">Out of stock</span>
-                                @elseif($b->stok_aktual <= 5)
-                                    <span class="badge bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-500/30">{{ $b->stok_aktual }} left</span>
+                            <td class="tabular-nums">
+                                <span class="font-semibold text-slate-900 dark:text-slate-100">{{ number_format($b->stok_aktual) }}</span>
+                            </td>
+                            <td>
+                                @if ($b->stok_aktual === 0)
+                                    <span class="badge badge-danger">Out of stock</span>
+                                @elseif ($b->stok_aktual <= 5)
+                                    <span class="badge badge-warning">Low stock</span>
                                 @else
-                                    <span class="badge bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">{{ $b->stok_aktual }} units</span>
+                                    <span class="badge badge-success">In stock</span>
                                 @endif
                             </td>
-                            <td class="pr-5">
-                                <div class="flex items-center justify-end gap-1">
-                                    <a href="{{ route('stock.in', ['barang_id' => $b->id]) }}" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-emerald-50 hover:text-emerald-600 dark:text-slate-400 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-400" title="Stock in">
-                                        <x-icon name="plus" class="h-4 w-4" />
-                                    </a>
-                                    <a href="{{ route('stock.out', ['barang_id' => $b->id]) }}" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-500/10 dark:hover:text-red-400" title="Stock out">
-                                        <x-icon name="arrow-from-bottom" class="h-4 w-4" />
-                                    </a>
-                                    <a href="{{ route('admin.barang.edit', $b->id) }}" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-brand-50 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-brand-500/10 dark:hover:text-brand-400" title="Edit product">
-                                        <x-icon name="edit" class="h-4 w-4" />
-                                    </a>
-                                    <form action="{{ route('admin.barang.destroy', $b->id) }}" method="POST" class="inline"
-                                          onsubmit="return confirm('Delete this product? This cannot be undone.');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-500/10 dark:hover:text-red-400" title="Delete product">
-                                            <x-icon name="trash-1" class="h-4 w-4" />
-                                        </button>
-                                    </form>
+                            <td class="text-right">
+                                <div class="relative inline-block text-right">
+                                    <button type="button"
+                                        data-action-dialog="product-actions-{{ $b->id }}"
+                                        aria-label="Actions for {{ $b->nama_barang }}"
+                                        class="grid h-10 w-10 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100">
+                                        <x-icon name="bx-dots-horizontal-rounded" class="h-5 w-5 shrink-0" />
+                                    </button>
+
+                                    <dialog id="product-actions-{{ $b->id }}" class="w-[17rem] max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-0 shadow-xl dark:border-slate-700 dark:bg-slate-800">
+                                        <div class="flex items-center justify-between border-b border-slate-200 px-3 py-2 dark:border-slate-700">
+                                            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">Actions</p>
+                                            <button type="button" data-dialog-close class="rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700" aria-label="Close actions">
+                                                <x-icon name="bx-x" class="h-4 w-4" />
+                                            </button>
+                                        </div>
+
+                                        <div class="flex flex-col p-1">
+                                            <a href="{{ route('stock.in', ['barang_id' => $b->id]) }}" data-dialog-close class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300">
+                                                <x-icon name="bx-plus" class="h-4 w-4 shrink-0" />
+                                                Stock In
+                                            </a>
+                                            <a href="{{ route('stock.out', ['barang_id' => $b->id]) }}" data-dialog-close class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-rose-50 hover:text-rose-700 dark:text-slate-200 dark:hover:bg-rose-500/10 dark:hover:text-rose-300">
+                                                <x-icon name="bx-arrow-from-bottom" class="h-4 w-4 shrink-0" />
+                                                Stock Out
+                                            </a>
+                                            <a href="{{ route('admin.barang.edit', $b->id) }}" data-dialog-close class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-200 dark:hover:bg-brand-500/10 dark:hover:text-brand-300">
+                                                <x-icon name="bx-edit" class="h-4 w-4 shrink-0" />
+                                                Edit
+                                            </a>
+                                            <div class="my-1 h-px bg-slate-200 dark:bg-slate-700"></div>
+                                            <form action="{{ route('admin.barang.destroy', $b->id) }}" method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" data-dialog-close class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10" onclick="return confirm('Delete this product? This cannot be undone.');">
+                                                    <x-icon name="bx-trash" class="h-4 w-4 shrink-0" />
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </dialog>
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-4 py-16 text-center">
+                            <td colspan="6" class="px-4 py-16 text-center">
                                 <div class="mx-auto flex max-w-xs flex-col items-center">
-                                    <span class="grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-800">
-                                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z" /><path d="M3 8v8l9 5 9-5V8" /></svg>
+                                    <span class="grid h-12 w-12 place-items-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
+                                        <x-icon name="bx-box" class="h-6 w-6" />
                                     </span>
-                                    <p class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">No products found</p>
-                                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try a different search or add a new product to get started.</p>
-                                    <a href="{{ route('admin.barang.create') }}" class="btn-primary mt-4 btn-sm">Add Product</a>
+                                    <p class="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">No products found</p>
+                                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Add a product to get started.</p>
+                                    <a href="{{ route('admin.barang.create') }}" class="btn-primary mt-4 min-h-11 btn-sm">Add Product</a>
                                 </div>
                             </td>
                         </tr>
@@ -113,7 +121,7 @@
         </div>
 
         @if ($barangList->hasPages())
-            <div class="flex items-center justify-between border-t border-slate-200 px-5 py-3 dark:border-slate-800">
+            <div class="flex flex-col gap-3 border-t border-slate-200 px-5 py-3 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-xs text-slate-500 dark:text-slate-400">
                     Showing {{ $barangList->first() ?? 0 }}–{{ $barangList->last() }} of {{ $barangList->total() }}
                 </p>
@@ -124,3 +132,37 @@
         @endif
     </div>
 @endsection
+
+@push('scripts')
+<script>
+    (function () {
+        document.addEventListener('click', function (event) {
+            var trigger = event.target.closest('[data-action-dialog]');
+            if (trigger) {
+                var dialog = document.getElementById(trigger.getAttribute('data-action-dialog'));
+                if (dialog && typeof dialog.showModal === 'function') {
+                    dialog.showModal();
+                }
+                return;
+            }
+
+            var closer = event.target.closest('[data-dialog-close]');
+            if (closer) {
+                var dialog = closer.closest('dialog');
+                if (dialog) dialog.close();
+                return;
+            }
+
+            document.querySelectorAll('dialog[open]').forEach(function (dialog) {
+                if (!event.target.closest('dialog')) dialog.close();
+            });
+        });
+
+        document.querySelectorAll('dialog').forEach(function (dialog) {
+            dialog.addEventListener('click', function (event) {
+                if (event.target === dialog) dialog.close();
+            });
+        });
+    })();
+</script>
+@endpush
