@@ -38,7 +38,7 @@
                         <thead class="bg-gray-50">
                             <tr>
                                 @foreach (['SKU', 'Nama', 'Kategori', 'Harga Beli', 'Harga Jual', 'Stok', 'Lokasi'] as $h)
-                                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 {{ in_array($h, ['Harga Beli', 'Harga Jual', 'Stok']) ? 'text-right' : '' }}">{{ $h }}</th>
+                                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 {{ in_array($h, ['Harga Beli', 'Harga Jual', 'Stok']) ? 'text-right' : '' }}">{{ $h }}</th>
                                 @endforeach
                                 <th class="px-4 py-3"></th>
                             </tr>

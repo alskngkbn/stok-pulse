@@ -15,8 +15,8 @@
     $ariaSort = $ascActive ? 'ascending' : ($descActive ? 'descending' : 'none');
     $iconName = $descActive ? 'bx-arrow-down-up' : 'bx-arrow-up-down';
 
-    $iconClass = 'inline-flex h-7 w-7 items-center justify-center rounded-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900';
-    $inactiveIconClass = 'text-slate-400 hover:bg-slate-500/10 hover:text-brand-600 dark:text-slate-500 dark:hover:bg-slate-400/10 dark:hover:text-brand-400';
+    $iconClass = 'inline-flex h-10 w-10 items-center justify-center rounded-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900';
+    $inactiveIconClass = 'text-brand-600 hover:bg-brand-500/10 hover:text-brand-700 dark:text-brand-400 dark:hover:bg-brand-400/10 dark:hover:text-brand-300';
     $activeIconClass = 'bg-brand-500/10 text-brand-600 dark:bg-brand-400/15 dark:text-brand-400';
 @endphp
 

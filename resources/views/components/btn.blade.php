@@ -1,7 +1,7 @@
 @props(['href' => null, 'variant' => 'primary', 'type' => 'button'])
 
 @php
-    $base = 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium shadow-sm outline-none transition focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
+    $base = 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 h-10 text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60';
 
     $styles = [
         'primary' => 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 focus-visible:ring-brand-500 dark:focus-visible:ring-offset-slate-900',

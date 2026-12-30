@@ -5,8 +5,8 @@
         <div class="flex items-center justify-between gap-3">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $product->name }}</h2>
             <div class="flex gap-2">
-                <x-btn :href="route('stock.in', ['product' => $product->id])" variant="success">Stok Masuk</x-btn>
-                <x-btn :href="route('stock.out', ['product' => $product->id])" variant="warning">Stok Keluar</x-btn>
+                <x-btn :href="route('stock.in', ['product' => $product->id])" variant="secondary">Stok Masuk</x-btn>
+                <x-btn :href="route('stock.out', ['product' => $product->id])" variant="primary">Stok Keluar</x-btn>
                 @if ($isAdmin)
                     <x-btn :href="route('admin.stock.adjust', ['product' => $product->id])" variant="secondary">Opname</x-btn>
                     <x-btn :href="route('admin.products.edit', $product)" variant="secondary">Edit</x-btn>

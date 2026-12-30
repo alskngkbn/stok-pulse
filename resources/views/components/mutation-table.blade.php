@@ -2,7 +2,7 @@
 
 @php
     $columns = 7 + ($showProduct ? 1 : 0) + ($showUser ? 1 : 0);
-    $th = 'px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-gray-500';
+    $th = 'px-3 py-2 text-left text-xs font-semibold text-gray-500';
 @endphp
 
 <div class="overflow-x-auto">
@@ -23,9 +23,9 @@
         <tbody class="divide-y divide-gray-100">
             @forelse ($mutations as $m)
                 <tr class="hover:bg-gray-50">
-                    <td class="px-3 py-2 whitespace-nowrap">
-                        {{ $m->transaction_date->format('d/m/Y') }}
-                        <span class="text-xs text-gray-400">{{ $m->created_at->format('H:i') }}</span>
+                    <td class="px-3 py-2 whitespace-nowrap align-top">
+                        <p class="text-sm font-medium text-gray-700">{{ $m->transaction_date->format('d/m/Y') }}</p>
+                        <p class="text-xs tabular-nums text-gray-500">{{ $m->created_at->format('H:i') }}</p>
                     </td>
                     <td class="px-3 py-2 whitespace-nowrap font-mono text-xs">{{ $m->transaction_code }}</td>
 
@@ -34,7 +34,7 @@
                             @if ($m->product->trashed())
                                 {{ $m->product->name }} <span class="text-xs text-gray-400">(dihapus)</span>
                             @else
-                                <a href="{{ route('products.show', $m->product) }}" class="text-indigo-600 hover:underline">{{ $m->product->name }}</a>
+                                <a href="{{ route('products.show', $m->product) }}" class="text-brand-600 hover:underline">{{ $m->product->name }}</a>
                             @endif
                             <div class="text-xs text-gray-400">{{ $m->product->sku }}</div>
                         </td>

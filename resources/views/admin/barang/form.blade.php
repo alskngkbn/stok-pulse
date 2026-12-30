@@ -5,11 +5,10 @@
 @section('content')
     <div class="mx-auto max-w-3xl">
         <div class="mb-5">
-            <a href="{{ route('admin.barang.index') }}" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
-                <x-icon name="bx-chevron-left" class="h-4 w-4 shrink-0" />
+            <a href="{{ route('admin.barang.index') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
+                <x-icon name="bx-undo" class="h-4 w-4 shrink-0" />
                 Back to products
             </a>
-            <p class="eyebrow">Master Data · Products</p>
             <h1 class="page-title mt-1">{{ $isEdit ? 'Edit product' : 'Create product' }}</h1>
             <p class="page-desc">
                 {{ $isEdit ? 'Update the details below. Use stock in/out for day-to-day quantity changes.' : 'Add a new item to the catalogue.' }}
@@ -63,8 +62,8 @@
             </div>
 
             <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
-                <a href="{{ route('admin.barang.index') }}" class="btn-secondary min-h-11">Cancel</a>
-                <button type="submit" class="btn-primary min-h-11">
+                <a href="{{ route('admin.barang.index') }}" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary">
                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                     {{ $isEdit ? 'Save changes' : 'Create product' }}
                 </button>

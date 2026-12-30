@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         $pegawai = User::where('email', 'pegawai@gmail.com')->first();
         if (! $pegawai) {
             $pegawai = User::create([
-                'nama_lengkap' => 'Budi Santoso (Pegawai Gudang)',
+                'nama_lengkap' => 'Budi Santoso',
                 'email' => 'pegawai@gmail.com',
                 'password' => Hash::make('pegawai123'),
                 'role' => User::ROLE_PEGAWAI,

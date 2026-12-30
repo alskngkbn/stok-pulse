@@ -6,10 +6,9 @@
     <div class="mx-auto max-w-2xl">
         <div class="mb-5">
             <a href="{{ route('admin.users.index') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
-                <x-icon name="bx-chevron-left" class="h-4 w-4" />
+                <x-icon name="bx-undo" class="h-4 w-4" />
                 Back to users
             </a>
-            <p class="eyebrow">Master Data · Users</p>
             <h1 class="page-title mt-1">{{ $isEdit ? 'Edit staff account' : 'Create staff account' }}</h1>
             <p class="page-desc">New accounts are created as warehouse staff by default.</p>
         </div>

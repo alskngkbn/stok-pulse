@@ -21,24 +21,16 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Jabatan</label>
-                        <select name="jabatan" class="form-select" required>
-                            <option value="">-- Pilih Jabatan --</option>
-                            <option value="Manager">Manager</option>
-                            <option value="Staff">Staff</option>
-                            <option value="Admin">Admin</option>
-                            <option value="Supervisor">Supervisor</option>
-                        </select>
-                    </div>
-                    
-                    <div class="col-md-6 mb-3">
                         <label class="form-label">No. Telepon</label>
                         <input type="text" name="no_tlfn" class="form-control" placeholder="Contoh: 08123456789" required>
                     </div>
                 </div>
                 
                 <div class="d-flex justify-content-between mt-4">
-                    <a href="/pegawai" class="btn btn-secondary">Kembali</a>
+                    <a href="/pegawai" class="btn btn-secondary">
+                        <x-icon name="bx-undo" class="h-4 w-4 shrink-0" />
+                        Kembali
+                    </a>
                     <button type="submit" class="btn btn-primary">Simpan Data Pegawai</button>
                 </div>
             </form>

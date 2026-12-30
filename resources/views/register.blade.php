@@ -25,7 +25,7 @@
                 </div>
                 
                 <div class="d-grid gap-2">
-                    <button type="submit" class="btn btn-success">Daftar</button>
+                    <button type="submit" class="btn btn-primary">Daftar</button>
                 </div>
                 
                 <div class="text-center mt-3">

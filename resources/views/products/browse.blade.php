@@ -5,17 +5,16 @@
 @section('content')
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <p class="eyebrow">Catalog · Product catalog</p>
             <h1 class="page-title mt-1">Product catalog</h1>
             <p class="page-desc">Check availability and record movements for any item.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-            <a href="{{ route('stock.in') }}" class="btn-success">
-                <x-icon name="bx-arrow-down" class="h-4 w-4" />
+            <a href="{{ route('stock.in') }}" class="btn-secondary">
+                <x-icon name="bx-arrow-to-bottom" class="h-4 w-4" />
                 Stock In
             </a>
-            <a href="{{ route('stock.out') }}" class="btn btn-danger">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+            <a href="{{ route('stock.out') }}" class="btn-primary">
+                <x-icon name="bx-arrow-from-bottom" class="h-4 w-4" />
                 Stock Out
             </a>
         </div>
@@ -45,7 +44,7 @@
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         @forelse($barangList as $b)
-            <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition hover:shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition dark:border-slate-800 dark:bg-slate-900">
                 <div class="flex items-start justify-between gap-2">
                     <span class="badge bg-slate-100 font-mono text-slate-600 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">{{ $b->kode_barang }}</span>
                     <span class="badge bg-slate-100 text-slate-500 ring-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:ring-slate-700">{{ $b->kategori->nama_kategori ?? '-' }}</span>
@@ -66,13 +65,13 @@
                     </div>
 
                     <div class="mt-3 grid grid-cols-2 gap-2">
-                        <a href="{{ route('stock.in', ['barang_id' => $b->id]) }}" class="btn-secondary btn-sm">
-                            <x-icon name="bx-plus" class="h-3.5 w-3.5" />
-                            In
+                        <a href="{{ route('stock.in', ['barang_id' => $b->id]) }}" class="btn-secondary">
+                            <x-icon name="bx-arrow-to-bottom" class="h-4 w-4" />
+                            Stock In
                         </a>
-                        <a href="{{ route('stock.out', ['barang_id' => $b->id]) }}" class="btn-secondary btn-sm">
-                            <x-icon name="bx-arrow-up" class="h-3.5 w-3.5" />
-                            Out
+                        <a href="{{ route('stock.out', ['barang_id' => $b->id]) }}" class="btn-primary">
+                            <x-icon name="bx-arrow-from-bottom" class="h-4 w-4" />
+                            Stock Out
                         </a>
                     </div>
                 </div>

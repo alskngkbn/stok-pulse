@@ -3,7 +3,7 @@
 @section('title', 'Products')
 
 @section('content')
-    <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="min-w-0">
             <h1 class="page-title">Products</h1>
             <p class="page-desc">Manage your catalogue and keep stock levels accurate.</p>
@@ -26,7 +26,7 @@
             <table class="table-base min-w-[1000px]">
                 <thead>
                     <tr>
-                        <x-sortable-th column="kode_barang" label="SKU" :sort="$sort" :dir="$dir" />
+                        <x-sortable-th column="kode_barang" label="Kode" :sort="$sort" :dir="$dir" />
                         <x-sortable-th column="nama_barang" label="Name" :sort="$sort" :dir="$dir" />
                         <x-sortable-th column="kategori" label="Category" :sort="$sort" :dir="$dir" />
                         <x-sortable-th column="stok_aktual" label="Stock" :sort="$sort" :dir="$dir" />
@@ -63,28 +63,28 @@
                                     <button type="button"
                                         data-action-dialog="product-actions-{{ $b->id }}"
                                         aria-label="Actions for {{ $b->nama_barang }}"
-                                        class="grid h-10 w-10 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100">
+                                        class="grid h-10 w-10 place-items-center rounded-lg text-brand-600 hover:bg-brand-50 hover:text-brand-700 dark:text-brand-400 dark:hover:bg-brand-500/10 dark:hover:text-brand-300">
                                         <x-icon name="bx-dots-horizontal-rounded" class="h-5 w-5 shrink-0" />
                                     </button>
 
-                                    <dialog id="product-actions-{{ $b->id }}" class="w-[17rem] max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-0 shadow-xl dark:border-slate-700 dark:bg-slate-800">
+                                    <dialog id="product-actions-{{ $b->id }}" class="w-[17rem] max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-0 dark:border-slate-700 dark:bg-slate-800">
                                         <div class="flex items-center justify-between border-b border-slate-200 px-3 py-2 dark:border-slate-700">
                                             <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">Actions</p>
-                                            <button type="button" data-dialog-close class="rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700" aria-label="Close actions">
+                                            <button type="button" data-dialog-close class="grid h-10 w-10 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700" aria-label="Close actions">
                                                 <x-icon name="bx-x" class="h-4 w-4" />
                                             </button>
                                         </div>
 
                                         <div class="flex flex-col p-1">
-                                            <a href="{{ route('stock.in', ['barang_id' => $b->id]) }}" data-dialog-close class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300">
-                                                <x-icon name="bx-plus" class="h-4 w-4 shrink-0" />
+                                            <a href="{{ route('stock.in', ['barang_id' => $b->id]) }}" data-dialog-close class="flex h-10 items-center gap-2 rounded-lg px-3 py-0 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-200 dark:hover:bg-brand-500/10 dark:hover:text-brand-300">
+                                                <x-icon name="bx-arrow-to-bottom" class="h-4 w-4 shrink-0" />
                                                 Stock In
                                             </a>
-                                            <a href="{{ route('stock.out', ['barang_id' => $b->id]) }}" data-dialog-close class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-rose-50 hover:text-rose-700 dark:text-slate-200 dark:hover:bg-rose-500/10 dark:hover:text-rose-300">
+                                            <a href="{{ route('stock.out', ['barang_id' => $b->id]) }}" data-dialog-close class="flex h-10 items-center gap-2 rounded-lg px-3 py-0 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-200 dark:hover:bg-brand-500/10 dark:hover:text-brand-300">
                                                 <x-icon name="bx-arrow-from-bottom" class="h-4 w-4 shrink-0" />
                                                 Stock Out
                                             </a>
-                                            <a href="{{ route('admin.barang.edit', $b->id) }}" data-dialog-close class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-200 dark:hover:bg-brand-500/10 dark:hover:text-brand-300">
+                                            <a href="{{ route('admin.barang.edit', $b->id) }}" data-dialog-close class="flex h-10 items-center gap-2 rounded-lg px-3 py-0 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-200 dark:hover:bg-brand-500/10 dark:hover:text-brand-300">
                                                 <x-icon name="bx-edit" class="h-4 w-4 shrink-0" />
                                                 Edit
                                             </a>
@@ -92,7 +92,7 @@
                                             <form action="{{ route('admin.barang.destroy', $b->id) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" data-dialog-close class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10" onclick="return confirm('Delete this product? This cannot be undone.');">
+                                                <button type="submit" data-dialog-close class="flex h-10 w-full items-center gap-2 rounded-lg px-3 py-0 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-200 dark:hover:bg-brand-500/10 dark:hover:text-brand-300" onclick="return confirm('Delete this product? This cannot be undone.');">
                                                     <x-icon name="bx-trash" class="h-4 w-4 shrink-0" />
                                                     Delete
                                                 </button>
@@ -111,7 +111,7 @@
                                     </span>
                                     <p class="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">No products found</p>
                                     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Add a product to get started.</p>
-                                    <a href="{{ route('admin.barang.create') }}" class="btn-primary mt-4 min-h-11 btn-sm">Add Product</a>
+                                    <a href="{{ route('admin.barang.create') }}" class="btn-primary mt-4 btn-sm">Add Product</a>
                                 </div>
                             </td>
                         </tr>

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,13 +41,12 @@
 
             <div class="relative flex items-center gap-2.5">
                 <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-white">
-                    <x-icon name="bx-box" class="h-5 w-5" />
+                    <x-icon name="bx-cube-inside" class="h-5 w-5" />
                 </span>
                 <span class="text-lg font-bold tracking-tight">StockPulse</span>
             </div>
 
             <div class="relative max-w-md">
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">Inventory, quietly organised</p>
                 <h1 class="mt-3 text-[2.5rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl">
                     Every unit, every move, in one clear view.
                 </h1>
@@ -83,7 +83,7 @@
             <div class="w-full max-w-md">
                 <div class="mb-8 flex items-center gap-2.5 lg:hidden">
                     <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white">
-                        <x-icon name="bx-box" class="h-5 w-5" />
+                        <x-icon name="bx-cube-inside" class="h-5 w-5" />
                     </span>
                     <span class="text-lg font-bold tracking-tight">StockPulse</span>
                 </div>
@@ -131,7 +131,7 @@
                                    placeholder="Enter your password"
                                    class="input pr-11 {{ $errors->has('password') ? 'input-error' : '' }}">
                             <button type="button" data-toggle-password aria-controls="password" aria-label="Show password" aria-pressed="false"
-                                    class="absolute inset-y-0 end-0 grid w-11 place-items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                                    class="absolute inset-y-0 end-0 grid w-10 place-items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
                                 <span data-eye-open class="flex">
                                     <x-icon name="bx-eye" class="h-5 w-5" />
                                 </span>
@@ -150,25 +150,25 @@
                         <span class="text-xs text-slate-400">Need access? Ask your admin.</span>
                     </div>
 
-                    <button type="submit" class="btn-primary w-full py-2.5">
+                    <button type="submit" class="btn-primary w-full">
                         Sign in
                         <x-icon name="bx-arrow-right" class="h-4 w-4" />
                     </button>
                 </form>
 
                 <div class="mt-6 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-                    <p class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    <p class="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-400">
                         <x-icon name="bx-info-circle" class="h-3.5 w-3.5" />
                         Demo accounts
                     </p>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" data-demo="admin@gmail.com" data-demo-password="admin123"
-                                class="rounded-lg border border-slate-200 px-2.5 py-2 text-start text-xs font-medium text-slate-600 transition hover:border-brand-300 hover:bg-brand-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-brand-500/10">
+                                class="h-10 rounded-lg border border-slate-200 px-3 text-start text-xs font-medium text-slate-600 transition hover:border-brand-300 hover:bg-brand-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-brand-500/10">
                             <span class="block font-semibold">Admin</span>
                             admin@gmail.com
                         </button>
                         <button type="button" data-demo="pegawai@gmail.com" data-demo-password="pegawai123"
-                                class="rounded-lg border border-slate-200 px-2.5 py-2 text-start text-xs font-medium text-slate-600 transition hover:border-brand-300 hover:bg-brand-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-brand-500/10">
+                                class="h-10 rounded-lg border border-slate-200 px-3 text-start text-xs font-medium text-slate-600 transition hover:border-brand-300 hover:bg-brand-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-brand-500/10">
                             <span class="block font-semibold">Staff</span>
                             pegawai@gmail.com
                         </button>

@@ -18,7 +18,6 @@
     @endphp
 
     <div class="mb-6">
-        <p class="eyebrow">Transactions · Stock history</p>
         <h1 class="page-title mt-1">Stock history</h1>
         <p class="page-desc">Every inbound and outbound movement, with who recorded it and why.</p>
     </div>
@@ -74,7 +73,7 @@
         @foreach ($tabs as $key => [$label, $count])
             @php $active = $tab === $key; @endphp
             <a href="{{ route('stock.history', array_merge($query, ['tab' => $key])) }}"
-               class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition {{ $active ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-white text-slate-600 ring-1 ring-inset ring-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800 dark:hover:bg-slate-800' }}">
+               class="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-200 px-4 text-sm font-medium transition {{ $active ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-white text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800' }}">
                 {{ $label }}
                 <span class="{{ $active ? 'text-white/70 dark:text-slate-500' : 'text-slate-400' }}">{{ number_format($count) }}</span>
             </a>
@@ -98,7 +97,10 @@
                     @if ($tab == 'semua')
                         @forelse ($allMutasi as $m)
                             <tr>
-                                <td class="text-slate-500 dark:text-slate-400">{{ \Carbon\Carbon::parse($m['tanggal'])->format('d M Y, H:i') }}</td>
+                                <td class="whitespace-nowrap align-top text-slate-500 dark:text-slate-400">
+                                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">{{ \Carbon\Carbon::parse($m['tanggal'])->format('d M Y') }}</p>
+                                    <p class="text-xs tabular-nums">{{ \Carbon\Carbon::parse($m['tanggal'])->format('H:i') }}</p>
+                                </td>
                                 <td>
                                     <span class="badge {{ $m['jenis'] === 'masuk' ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30' : 'bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-500/30' }}">
                                         {{ $m['jenis'] === 'masuk' ? 'Stock in' : 'Stock out' }}
@@ -120,7 +122,10 @@
                     @elseif ($tab == 'masuk')
                         @forelse ($masukList as $m)
                             <tr>
-                                <td class="text-slate-500 dark:text-slate-400">{{ $m->tanggal_masuk->format('d M Y, H:i') }}</td>
+                                <td class="whitespace-nowrap align-top text-slate-500 dark:text-slate-400">
+                                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">{{ $m->tanggal_masuk->format('d M Y') }}</p>
+                                    <p class="text-xs tabular-nums">{{ $m->tanggal_masuk->format('H:i') }}</p>
+                                </td>
                                 <td>
                                     <span class="badge bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30">Stock in</span>
                                 </td>
@@ -138,7 +143,10 @@
                     @else
                         @forelse ($keluarList as $k)
                             <tr>
-                                <td class="text-slate-500 dark:text-slate-400">{{ $k->tanggal_keluar->format('d M Y, H:i') }}</td>
+                                <td class="whitespace-nowrap align-top text-slate-500 dark:text-slate-400">
+                                    <p class="text-sm font-medium text-slate-700 dark:text-slate-200">{{ $k->tanggal_keluar->format('d M Y') }}</p>
+                                    <p class="text-xs tabular-nums">{{ $k->tanggal_keluar->format('H:i') }}</p>
+                                </td>
                                 <td>
                                     <span class="badge bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-500/30">Stock out</span>
                                 </td>

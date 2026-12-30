@@ -20,7 +20,7 @@
 <div class="card h-full p-5">
     <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">{{ $label }}</p>
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{{ $label }}</p>
             <p class="mt-2 text-3xl font-bold tabular-nums tracking-tight text-slate-900 dark:text-slate-50">{{ $value }}</p>
             @if ($hint)
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ $hint }}</p>

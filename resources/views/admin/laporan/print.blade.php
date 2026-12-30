@@ -11,7 +11,7 @@
     <style>
         body { font-family: 'Fira Sans', 'Segoe UI', Arial, sans-serif; color: #2b2723; }
         .table-bordered th, .table-bordered td { border: 1px solid #e5dace !important; padding: 0.55rem 0.75rem; font-size: 0.85rem; vertical-align: top; }
-        .table-bordered thead th { background: #f1eadf; color: #66594d; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+        .table-bordered thead th { background: #f1eadf; color: #66594d; font-size: 0.72rem; letter-spacing: 0.04em; }
         .table-light { background: #f1eadf !important; color: #66594d !important; }
         .text-muted { color: #66594d !important; }
         .text-success { color: #476547 !important; }
@@ -19,7 +19,7 @@
         .text-bg-success { background: #e6efe6 !important; color: #39513b !important; }
         .text-bg-danger { background: #f2e0da !important; color: #623d34 !important; }
         .metric { border: 1px solid #e5dace; border-radius: 0.5rem; padding: 0.75rem; }
-        .metric .label { font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: #66594d; }
+        .metric .label { font-size: 0.7rem; letter-spacing: 0.04em; color: #66594d; }
         .metric .value { font-family: 'Fira Code', ui-monospace, monospace; font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
         @media print {
             .no-print { display: none !important; }
@@ -33,17 +33,17 @@
 
     <!-- Print and back buttons, screen only -->
     <div class="no-print mb-4 d-flex justify-content-between align-items-center">
-        <a href="{{ route('admin.laporan.index', $filters) }}" class="btn btn-secondary btn-sm">
-            &larr; Back to reports
+        <a href="{{ route('admin.laporan.index', $filters) }}" class="btn btn-secondary btn-sm" style="height:40px">
+            <x-icon name="bx-undo" class="h-4 w-4 shrink-0" /> Back to reports
         </a>
-        <button onclick="window.print()" class="btn btn-primary btn-sm">
+        <button onclick="window.print()" class="btn btn-primary btn-sm" style="height:40px">
             Print / Save as PDF
         </button>
     </div>
 
     <!-- Report header -->
     <div class="text-center mb-4 border-bottom pb-3">
-        <h4 class="fw-bold mb-1 text-uppercase">Warehouse Stock Movement Report</h4>
+        <h4 class="fw-bold mb-1">Warehouse Stock Movement Report</h4>
         <p class="mb-0">StockPulse Inventory Management</p>
         <small class="text-muted">
             Period: {{ $periodLabel }} ·
@@ -124,10 +124,13 @@
         <tbody>
             @forelse ($transactions as $row)
                 <tr>
-                    <td class="text-nowrap">{{ \Carbon\Carbon::parse($row->moved_at)->format('d M Y, H:i') }}</td>
+                    <td class="align-top text-nowrap">
+                        <div class="fw-semibold">{{ \Carbon\Carbon::parse($row->moved_at)->format('d M Y') }}</div>
+                        <div class="small text-muted">{{ \Carbon\Carbon::parse($row->moved_at)->format('H:i') }}</div>
+                    </td>
                     <td class="text-center">
                         <span class="badge {{ $row->type === 'in' ? 'text-bg-success' : 'text-bg-danger' }}">
-                            {{ $row->type === 'in' ? 'IN' : 'OUT' }}
+                            {{ $row->type === 'in' ? 'In' : 'Out' }}
                         </span>
                     </td>
                     <td>

@@ -35,13 +35,13 @@
         type="text"
         autocomplete="off"
         placeholder="Cari produk..."
-        {{ $attributes->merge(['class' => 'mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm']) }}
+        {{ $attributes->merge(['class' => 'mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md h-10']) }}
     >
 
     <ul
         x-show="open && results.length"
         x-cloak
-        class="absolute z-20 mt-1 w-full max-h-64 overflow-auto rounded-md border border-gray-200 bg-white shadow-lg"
+        class="absolute z-20 mt-1 w-full max-h-64 overflow-auto rounded-md border border-gray-200 bg-white"
     >
         <template x-for="p in results" :key="p.id">
             <li @click="choose(p)" class="cursor-pointer px-3 py-2 text-sm hover:bg-indigo-50">

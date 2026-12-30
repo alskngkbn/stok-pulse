@@ -17,7 +17,6 @@
 
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="min-w-0">
-            <p class="eyebrow">Overview · {{ $today }}</p>
             <h1 class="page-title mt-1">Dashboard</h1>
             <p class="page-desc">
                 Welcome back, <span class="font-semibold text-slate-800 dark:text-slate-100">{{ Auth::user()->nama_lengkap }}</span>.
@@ -25,11 +24,11 @@
             </p>
         </div>
         <div class="flex flex-wrap gap-3">
-            <a href="{{ route('stock.in') }}" class="stock-in-btn inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700 shadow-sm transition hover:bg-emerald-100 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ">
-                <x-icon name="bx-plus" class="h-4 w-4 shrink-0" />
+            <a href="{{ route('stock.in') }}" class="btn-secondary">
+                <x-icon name="bx-arrow-to-bottom" class="h-4 w-4 shrink-0" />
                 Stock In
             </a>
-            <a href="{{ route('stock.out') }}" class="btn-primary min-h-11">
+            <a href="{{ route('stock.out') }}" class="btn-primary">
                 <x-icon name="bx-arrow-from-bottom" class="h-4 w-4 shrink-0" />
                 Stock Out
             </a>
@@ -64,8 +63,14 @@
                     <p class="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">No movements yet</p>
                     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Record your first stock in or out to see activity here.</p>
                     <div class="mt-4 flex justify-center gap-3">
-                        <a href="{{ route('stock.in') }}" class="btn-outline-success btn-sm dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20">Stock In</a>
-                        <a href="{{ route('stock.out') }}" class="btn-primary btn-sm">Stock Out</a>
+                        <a href="{{ route('stock.in') }}" class="btn-secondary">
+                            <x-icon name="bx-arrow-to-bottom" class="h-4 w-4 shrink-0" />
+                            Stock In
+                        </a>
+                        <a href="{{ route('stock.out') }}" class="btn-primary">
+                            <x-icon name="bx-arrow-from-bottom" class="h-4 w-4 shrink-0" />
+                            Stock Out
+                        </a>
                     </div>
                 </div>
             @else
@@ -102,16 +107,7 @@
                                         @endif
                                     </td>
                                     <td class="pr-5 align-top">
-                                        @php
-                                            $recorded = (string) ($row['user']->nama_lengkap ?? '-');
-                                            $recordedRole = (($row['user'] ?? null)?->role === 'admin') ? 'Admin' : 'Pegawai Gudang';
-                                            if (preg_match('/^(.*?)\s*\(([^)]+)\)$/', $recorded, $matches)) {
-                                                $recorded = $matches[1];
-                                                $recordedRole = $matches[2];
-                                            }
-                                        @endphp
-                                        <p class="text-sm font-medium text-slate-900 dark:text-slate-100">{{ $recorded }}</p>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400">{{ $recordedRole }}</p>
+                                        <p class="text-sm font-medium text-slate-900 dark:text-slate-100">{{ $row['user']->nama_lengkap ?? '-' }}</p>
                                     </td>
                                 </tr>
                             @endforeach
@@ -129,7 +125,7 @@
 
             @if ($stokMenipis->isEmpty())
                 <div class="px-5 py-14 text-center">
-                    <span class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
+                    <span class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
                         <x-icon name="bx-check-circle" class="h-5 w-5" />
                     </span>
                     <p class="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">All good</p>
@@ -159,9 +155,9 @@
                                     <span class="badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
                                 </div>
                             </div>
-                            <a href="{{ route('stock.in', ['barang_id' => $item->id]) }}" class="inline-flex w-full min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-brand-50 px-3 text-xs font-semibold text-brand-700 xl:w-auto xl:self-center transition hover:bg-brand-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:bg-brand-500/10 dark:text-brand-300 dark:hover:bg-brand-500/20 dark:focus-visible:ring-offset-slate-900">
+                            <a href="{{ route('stock.in', ['barang_id' => $item->id]) }}" class="btn-secondary w-full xl:w-auto">
+                                <x-icon name="bx-repeat" class="h-4 w-4 shrink-0" />
                                 Restock
-                                <x-icon name="bx-arrow-right" class="h-3.5 w-3.5 shrink-0" />
                             </a>
                         </li>
                     @endforeach

@@ -42,14 +42,14 @@
                             </td>
                             <td class="pr-5">
                                 <div class="flex items-center justify-end gap-1">
-                                    <a href="{{ route('admin.kategori.edit', $item->id) }}" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-brand-50 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-brand-500/10 dark:hover:text-brand-400" title="Edit category">
+                                    <a href="{{ route('admin.kategori.edit', $item->id) }}" class="grid h-10 w-10 place-items-center rounded-lg text-brand-600 hover:bg-brand-50 hover:text-brand-700 dark:text-brand-400 dark:hover:bg-brand-500/10 dark:hover:text-brand-300" title="Edit category">
                                         <x-icon name="bx-edit" class="h-4 w-4" />
                                     </a>
                                     <form action="{{ route('admin.kategori.destroy', $item->id) }}" method="POST" class="inline"
                                           onsubmit="return confirm('Delete this category? It cannot be deleted while products still use it.');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-500/10 dark:hover:text-red-400" title="Delete category">
+                                        <button type="submit" class="grid h-10 w-10 place-items-center rounded-lg text-brand-600 hover:bg-brand-50 hover:text-brand-700 dark:text-brand-400 dark:hover:bg-brand-500/10 dark:hover:text-brand-300" title="Delete category">
                                             <x-icon name="bx-trash" class="h-4 w-4" />
                                         </button>
                                     </form>
@@ -61,7 +61,7 @@
                             <td colspan="4" class="px-4 py-16 text-center">
                                 <div class="mx-auto flex max-w-xs flex-col items-center">
                                     <span class="grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-800">
-                                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-8.6-8.6a5 5 0 0 1 0-7.1 5 5 0 0 1 7.1 0l3.2 3.2 3.2-3.2a5 5 0 0 1 7.1 7.1 5 5 0 0 1-7.1 0Z" /></svg>
+                                        <x-icon name="bx-shapes-1" class="h-6 w-6 shrink-0" />
                                     </span>
                                     <p class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">No categories yet</p>
                                     <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Create a category to organise your first product.</p>

@@ -10,11 +10,10 @@
                 Back to dashboard
             </a>
             <div class="mt-2 flex items-start gap-3">
-                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
-                    <x-icon name="bx-arrow-up" class="h-5 w-5" />
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
+                    <x-icon name="bx-arrow-from-bottom" class="h-5 w-5" />
                 </span>
                 <div>
-                                    <p class="eyebrow">Transactions · Stock out</p>
                                     <h1 class="page-title mt-1">Record stock out</h1>
                                     <p class="page-desc">Log items leaving the warehouse. You cannot issue more than is on hand.</p>
                                 </div>
@@ -103,8 +102,8 @@
 
             <div class="flex items-center justify-end gap-2">
                 <a href="{{ route('dashboard') }}" class="btn-secondary">Cancel</a>
-                <button type="submit" id="btn-submit" class="btn-danger">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                <button type="submit" id="btn-submit" class="btn-primary">
+                    <x-icon name="bx-check" class="h-4 w-4 shrink-0" />
                     Save stock out
                 </button>
             </div>

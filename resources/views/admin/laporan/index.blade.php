@@ -5,7 +5,6 @@
 @section('content')
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <p class="eyebrow">Analytics · Inventory reports</p>
             <h1 class="page-title mt-1">Inventory reports</h1>
             <p class="page-desc">
                 Stock in, stock out, and net movement for {{ $periodLabel }}.
@@ -24,7 +23,7 @@
                     @php($isActive = $period === $key)
                     <a href="{{ route('admin.laporan.index', $tabLinks[$key]) }}"
                        @if ($isActive) aria-current="page" @endif
-                       class="rounded-md px-3 py-1.5 text-sm font-medium transition {{ $isActive ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-900' }}">
+                       class="inline-flex h-10 items-center rounded-md px-4 text-sm font-medium transition {{ $isActive ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-900' }}">
                         {{ $label }}
                     </a>
                 @endforeach
@@ -105,11 +104,11 @@
     <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
-                    <x-icon name="bx-arrow-down" class="h-5 w-5" />
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
+                    <x-icon name="bx-arrows-to-bottom" class="h-5 w-5" />
                 </div>
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total Stock In</p>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Stock In</p>
                     <p class="mt-1 text-2xl font-semibold tabular-nums">{{ number_format($totalIn) }}</p>
                 </div>
             </div>
@@ -117,11 +116,11 @@
 
         <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
-                    <x-icon name="bx-arrow-up" class="h-5 w-5" />
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
+                    <x-icon name="bx-arrows-from-bottom" class="h-5 w-5" />
                 </div>
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total Stock Out</p>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Stock Out</p>
                     <p class="mt-1 text-2xl font-semibold tabular-nums">{{ number_format($totalOut) }}</p>
                 </div>
             </div>
@@ -129,11 +128,11 @@
 
         <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg {{ $netChange >= 0 ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400' : 'bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400' }}">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
                     <x-icon name="bx-calculator" class="h-5 w-5" />
                 </div>
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Net Stock Change</p>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Net Stock Change</p>
                     <p class="mt-1 text-2xl font-semibold tabular-nums {{ $netChange >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
                         {{ $netChange >= 0 ? '+' : '-' }}{{ number_format(abs($netChange)) }}
                     </p>
@@ -147,7 +146,7 @@
                     <x-icon name="bx-history" class="h-5 w-5" />
                 </div>
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total Transactions</p>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Transactions</p>
                     <p class="mt-1 text-2xl font-semibold tabular-nums">{{ number_format($transactionCount) }}</p>
                 </div>
             </div>
@@ -168,7 +167,7 @@
                     @endif
                 </p>
             </div>
-            <span class="inline-flex w-fit rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <span class="inline-flex w-fit rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                 {{ $period }}
             </span>
         </div>
@@ -217,8 +216,9 @@
                     @else
                         @foreach ($transactions as $row)
                             <tr>
-                                <td class="whitespace-nowrap text-slate-500 dark:text-slate-400">
-                                    {{ \Carbon\Carbon::parse($row->moved_at)->format('d M Y, H:i') }}
+                                <td class="pl-5 whitespace-nowrap align-top">
+                                    <p class="text-sm font-medium text-slate-900 dark:text-slate-100">{{ \Carbon\Carbon::parse($row->moved_at)->format('d M Y') }}</p>
+                                    <p class="text-xs tabular-nums text-slate-500 dark:text-slate-400">{{ \Carbon\Carbon::parse($row->moved_at)->format('H:i') }}</p>
                                 </td>
                                 <td>
                                     <span class="badge {{ $row->type === 'in' ? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/30' : 'bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-500/30' }}">

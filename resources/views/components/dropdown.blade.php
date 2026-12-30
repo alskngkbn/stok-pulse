@@ -11,7 +11,7 @@
     </div>
 
     <div x-show="open" x-transition.origin.top.right @click.outside="open = false"
-        class="absolute top-full z-40 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-900 {{ $alignment }} {{ $widthClass }}">
+        class="absolute top-full z-40 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 dark:border-slate-700 dark:bg-slate-900 {{ $alignment }} {{ $widthClass }}">
         {{ $content }}
     </div>
 </div>
